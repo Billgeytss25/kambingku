@@ -1,0 +1,101 @@
+/*
+ * [PAGE-DESCRIPTION] Entry CSS utama KambingKu dengan Tailwind CSS, Clean Matte Dark Mode (#0B0F17 canvas / #111827 cards), dan utilitas scrollbar-none.
+ * [CTRL+F ANCHOR] STYLE-TAILWIND-THEME-TOKENS
+ * [IMAGE-PLACEHOLDER] Aset logo transparan resmi dimuat dari /images/logo/light-toggle.png & /images/logo/dark-toggle-v2.png.
+ */
+
+@import 'tailwindcss';
+@config '../../tailwind.config.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Palet Warna Resmi KambingKu (Bab 3.1 MPD v2) */
+    --color-forest-50: #f2f9f4;
+    --color-forest-100: #e1f2e6;
+    --color-forest-500: #2E7D32;
+    --color-forest-700: #1E5E2E;
+    --color-forest-900: #14401f;
+
+    --color-amberGold-500: #F59E0B;
+    --color-amber-gold-500: #F59E0B;
+
+    /* Clean Matte Dark Mode Tokens */
+    --color-charcoal-800: #111827;
+    --color-charcoal-900: #0B0F17;
+    --color-obsidian-900: #111827;
+    --color-obsidian-950: #0B0F17;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-slate-100 text-slate-800 antialiased transition-colors duration-200 dark:bg-[#0B0F17] dark:text-slate-100;
+    }
+}
+
+/* [CTRL+F ANCHOR] GLOBAL-DARK-MODE-FORM-GUARD */
+/* Unlayered safeguard: prevents any glaring white input/select/textarea/option or autofill flash in Dark Mode */
+html.dark {
+    color-scheme: dark;
+}
+
+html.dark input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']),
+html.dark select,
+html.dark textarea {
+    background-color: #111827 !important;
+    color: #f1f5f9 !important;
+    color-scheme: dark;
+}
+
+html.dark input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):focus,
+html.dark select:focus,
+html.dark textarea:focus {
+    background-color: #111827 !important;
+    color: #f8fafc !important;
+}
+
+html.dark select option,
+html.dark select optgroup {
+    background-color: #111827 !important;
+    color: #e2e8f0 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #64748b !important;
+}
+
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover,
+html.dark input:-webkit-autofill:focus,
+html.dark textarea:-webkit-autofill,
+html.dark select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #111827 inset !important;
+    -webkit-text-fill-color: #f1f5f9 !important;
+    caret-color: #f1f5f9 !important;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+/* [CTRL+F ANCHOR] UTILITY-SCROLLBAR-NONE */
+@layer utilities {
+    .scrollbar-none {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .scrollbar-none::-webkit-scrollbar {
+        display: none;
+    }
+}
